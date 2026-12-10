@@ -66,6 +66,18 @@ public sealed class AccountsResource
         client.PostAsync<AccountsGetRequest, AccountsGetResponse>("accounts/get", request, cancellationToken);
 }
 
+/// <summary>Produto Auth (conta/routing para ACH). <c>auth/get</c>.</summary>
+public sealed class AuthResource
+{
+    private readonly PlaidClient client;
+
+    internal AuthResource(PlaidClient client) => this.client = client;
+
+    /// <summary>Consulta números de conta e routing (leitura; dado sensível — nunca logar o payload).</summary>
+    public Task<AuthGetResponse> GetAsync(AuthGetRequest request, CancellationToken cancellationToken = default) =>
+        client.PostAsync<AuthGetRequest, AuthGetResponse>("auth/get", request, cancellationToken);
+}
+
 /// <summary>Identidade declarada na instituição. <c>identity/get</c>.</summary>
 public sealed class IdentityResource
 {

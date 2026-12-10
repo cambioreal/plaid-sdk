@@ -121,6 +121,38 @@ public sealed class PlaidClientTests
     }
 
     [Fact]
+    public async Task AuthGetParsesAchNumbersAndSendsAccountFilter()
+    {
+        var (client, transport) = TestClient.CreateOk("""
+            {"accounts":[{"account_id":"a-1","mask":"0000","name":"Checking","official_name":"Plaid Checking",
+              "type":"depository","subtype":"checking","verification_status":"automatically_verified"}],
+             "numbers":{"ach":[{"account_id":"a-1","account":"1111222233330000","routing":"011401533",
+               "wire_routing":"021000021","is_tokenized_account_number":false}],"eft":[],"international":[],"bacs":[]},
+             "item":{"item_id":"item-1"},"request_id":"r-auth-1"}
+            """);
+
+        var response = await client.Auth.GetAsync(new AuthGetRequest
+        {
+            AccessToken = "access-1",
+            Options = new PlaidAccountIdsOptions { AccountIds = ["a-1"] },
+        });
+
+        response.Accounts![0].Subtype.ShouldBe("checking");
+        response.Accounts![0].VerificationStatus.ShouldBe("automatically_verified");
+        var ach = response.Numbers!.Ach!.Single();
+        ach.AccountId.ShouldBe("a-1");
+        ach.Account.ShouldBe("1111222233330000");
+        ach.Routing.ShouldBe("011401533");
+        ach.WireRouting.ShouldBe("021000021");
+        ach.IsTokenizedAccountNumber.ShouldBe(false);
+        response.RequestId.ShouldBe("r-auth-1");
+        var request = transport.Requests.Single();
+        request.RequestUri!.ToString().ShouldBe("https://sandbox.plaid.com/auth/get");
+        request.Body!.ShouldContain("\"access_token\":\"access-1\"");
+        request.Body!.ShouldContain("\"options\":{\"account_ids\":[\"a-1\"]}");
+    }
+
+    [Fact]
     public async Task BalanceParsesDecimalAmounts()
     {
         var (client, transport) = TestClient.CreateOk("""

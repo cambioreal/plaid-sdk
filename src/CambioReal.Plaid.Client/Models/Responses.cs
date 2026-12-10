@@ -82,6 +82,44 @@ public sealed record AccountsGetResponse(IReadOnlyList<PlaidAccount>? Accounts, 
 /// </summary>
 public sealed record ItemGetResponse(PlaidItem? Item, JsonElement? Status, string? RequestId);
 
+/// <summary>
+/// Resposta de <c>auth/get</c> (https://plaid.com/docs/api/products/auth/, lida em 2026-12-10).
+/// <b>Sensível</b>: <c>Numbers.Ach</c> traz número de conta e routing — nunca logar o payload.
+/// Modelado só o necessário para débito ACH; <c>numbers.eft/international/bacs</c> não são lidos.
+/// </summary>
+public sealed record AuthGetResponse(
+    IReadOnlyList<PlaidAuthAccount>? Accounts, PlaidAuthNumbers? Numbers, PlaidItem? Item, string? RequestId);
+
+/// <summary>Conta devolvida por <c>auth/get</c>. Contas sem suporte a Auth vêm sem entrada em <c>numbers</c>.</summary>
+public sealed record PlaidAuthAccount
+{
+    public string? AccountId { get; init; }
+    public string? Mask { get; init; }
+    public string? Name { get; init; }
+    public string? OfficialName { get; init; }
+    public string? Type { get; init; }
+    public string? Subtype { get; init; }
+
+    /// <summary>Ex.: <c>automatically_verified</c>, <c>pending_manual_verification</c>; omitido sem verificação por microdepósito/base.</summary>
+    public string? VerificationStatus { get; init; }
+}
+
+/// <summary>Bloco <c>numbers</c> de <c>auth/get</c> — somente <c>ach</c>.</summary>
+public sealed record PlaidAuthNumbers
+{
+    public IReadOnlyList<PlaidAchNumber>? Ach { get; init; }
+}
+
+/// <summary>Números ACH de uma conta (<c>numbers.ach[]</c>). Nunca logar.</summary>
+public sealed record PlaidAchNumber
+{
+    public string? AccountId { get; init; }
+    public string? Account { get; init; }
+    public string? Routing { get; init; }
+    public string? WireRouting { get; init; }
+    public bool? IsTokenizedAccountNumber { get; init; }
+}
+
 /// <summary>Resposta de <c>identity/get</c>.</summary>
 public sealed record IdentityResponse(IReadOnlyList<PlaidAccount>? Accounts, PlaidItem? Item, string? RequestId);
 

@@ -36,6 +36,11 @@ SandboxTests nesta sessão mas **não executados** (sem acesso a credenciais/`pa
 move dinheiro. Ver `docs/providers/plaid/discovery.md` (matriz completa) e o README dos
 SandboxTests.
 
+**Versão 0.3.0** — acrescenta `Auth.GetAsync` (`auth/get`: contas + `numbers.ach` com
+account/routing/wire_routing, para débito ACH). Contrato conforme a documentação oficial
+<https://plaid.com/docs/api/products/auth/> (lida em 2026-12-10); só os campos de ACH foram
+modelados. Dado sensível: nunca logar o payload. Não validado ao vivo no sandbox.
+
 **Versão 0.2.0** (gaps P0 do `plaid-gateway`: `item/get`, `accounts/get`, `transactions/sync`,
 `institutions/search` real). A versão publicada continua sendo definida pela tag `v*` no release
 (não pelo `Directory.Build.props`) — ver `.github/workflows/release.yml`.

@@ -36,6 +36,7 @@ public sealed class PlaidClient
         Items = new ItemsResource(this);
         Accounts = new AccountsResource(this);
         Identity = new IdentityResource(this);
+        Auth = new AuthResource(this);
         Transactions = new TransactionsResource(this);
         Institutions = new InstitutionsResource(this);
         Processor = new ProcessorResource(this);
@@ -50,6 +51,9 @@ public sealed class PlaidClient
 
     /// <summary>Saldos. <c>accounts/balance/get</c>.</summary>
     public AccountsResource Accounts { get; }
+
+    /// <summary>Produto Auth (conta/routing ACH). <c>auth/get</c>.</summary>
+    public AuthResource Auth { get; }
 
     /// <summary>Identidade na instituição. <c>identity/get</c>.</summary>
     public IdentityResource Identity { get; }

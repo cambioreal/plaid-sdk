@@ -65,6 +65,17 @@ public sealed record PlaidAccountIdsOptions
     public IReadOnlyList<string>? AccountIds { get; init; }
 }
 
+/// <summary>
+/// <c>POST auth/get</c> — dados de conta e routing (produto Auth) para débito ACH. Contrato conforme
+/// a documentação oficial https://plaid.com/docs/api/products/auth/ (lida em 2026-12-10).
+/// <c>client_id</c>/<c>secret</c> são injetados pelo cliente.
+/// </summary>
+public sealed record AuthGetRequest
+{
+    public required string AccessToken { get; init; }
+    public PlaidAccountIdsOptions? Options { get; init; }
+}
+
 /// <summary><c>POST identity/get</c>.</summary>
 public sealed record IdentityRequest
 {

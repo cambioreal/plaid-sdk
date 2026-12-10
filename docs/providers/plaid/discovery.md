@@ -40,6 +40,7 @@ registrado como decisão (perfil utilitário, mesmo racional do PROVIDER-MAP que
 | 2 | `item/public_token/exchange` | `Items.ExchangePublicTokenAsync` | non-financial-write | #3 remove | ✅ vivo (ciclo E2E) |
 | 3 | `item/remove` | `Items.RemoveAsync` | non-financial-write (cleanup) | é o cleanup | ✅ vivo (`removed: true`) |
 | 4 | `accounts/balance/get` | `Accounts.GetBalanceAsync` | read | n/a | ✅ vivo (12 contas sintéticas) |
+| 5a | `auth/get` | `Auth.GetAsync` | read (sensível: conta/routing — nunca logar) | n/a |
 | 5 | `identity/get` | `Identity.GetAsync` | read (PII — nunca logar) | n/a | ⚪ coberto por unit (mesmo shape de #4) |
 | 6 | `transactions/get` | `Transactions.GetAsync` | read | n/a | ⚪ coberto por unit |
 | 7 | `institutions/get` | `Institutions.GetAsync` | read | n/a | ✅ vivo (12001 instituições) |
